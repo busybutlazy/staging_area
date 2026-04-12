@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 ## 專案名稱
-lan-drop-chat
+STAGING_AREA
 
 ## 專案目標
 建立一個給我自己使用的跨裝置網頁工具，讓不同電腦與作業系統之間，可以方便地傳遞文字訊息與檔案。
@@ -20,28 +20,35 @@ lan-drop-chat
 - 上傳檔案
 - 顯示檔案列表
 - 下載檔案
+- 使用者登入(僅一組使用者帳號密碼)
+
 
 ## 暫不處理的功能
-- 使用者登入
+- 多帳號登入
 - 權限系統
 - 多房間聊天室
 - 雲端同步
 - 加密傳輸優化
 - 推播通知
 - NAT 穿透
-- Docker 部署
 - 大規模重構
 
-## 建議技術方向
+## 技術方向
+- Docker
 - frontend: React + Vite
 - backend: FastAPI
 - message storage: SQLite
 - file storage: local folder under `storage/uploads/`
 
 ## 開發規則
+- 使用 Docker 作為開發、測試與執行環境
+- 除了基本檔案檢視與 git 操作外，執行專案相關指令時應優先使用 Docker
+- 前後端皆應可透過 Docker 啟動
+- 在專案最開始訂定不同phase與每個 phase 的完成條件
+- 每完成一個 phase 或一個明確功能里程碑後，利用commit skill 建立一次 git commit
 - 先做簡單、可用、容易理解的版本
 - 優先維持清楚的前後端分層
-- 不要一次加入太多抽象層
+- 各項功能盡量模組化，以利未來擴充
 - 修改時盡量小步前進
 - 除非明確要求，否則不要新增額外框架
 
