@@ -21,4 +21,7 @@ services:
       - ./backend:/app
       - ./storage:/storage
     working_dir: /app
+    env_file:
+      - path: .env
+        required: false
     command: sh -c "pip install -r requirements.txt && uvicorn main:app --host 0.0.0.0 --port 8000"

@@ -1,3 +1,11 @@
 .claude/skills/*
 .env
 .claude/hooks/hook.log
+*.pyc
+**/__pycache__/
+frontend/dist
+frontend/node_modules
+frontend/.vite/
+storage/uploads/
+storage/*.db
+.DS_Store
