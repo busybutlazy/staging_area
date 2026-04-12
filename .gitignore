@@ -1,1 +1,3 @@
 .claude/skills/*
+.env
+.claude/hooks/hook.log
