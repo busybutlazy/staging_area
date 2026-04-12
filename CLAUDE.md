@@ -59,13 +59,46 @@ STAGING_AREA
 - `tests/`：測試
 - `scripts/`：開發輔助腳本
 
+## 預設工作流
+當需求涉及新功能或大範圍修改時，預設依照以下順序執行：
+1. schema_designer
+2. backend_builder
+3. frontend_builder
+4. test_builder
+5. reviewer
+
+若 schema 尚未明確，不要直接開始實作。
+若 reviewer 發現重大問題，先修正後再結束。
+
+
 ## 完成任務時的回覆格式
 每次完成修改後，請回覆：
 1. changed files
 2. run commands
 3. known limitations
 
+## 完成定義
+任務完成前，至少必須滿足：
+- Docker compose 可成功啟動主要服務
+- backend 健康檢查可正常回應
+- frontend 頁面可正常開啟
+- 必要 lint / test 通過
+- 最終回覆需包含：
+  1. changed files
+  2. run commands
+  3. known limitations
+
 ## 特別注意
 - 不要讀取 `.env`、`secrets/` 或其他敏感資料
 - 不要隨意修改與當前任務無關的資料夾
 - 不要把暫時性測試碼留在正式程式中
+
+## 自動化邊界
+- 不要自行新增超出 MVP 的功能
+- 不要在未確認 schema 前自行擴張 API
+- 不要大幅重構與當前任務無關的程式碼
+- 除非明確要求，否則不要修改 .claude/ 設定與 hooks
+
+## 語言規則
+- 所有對使用者的說明、摘要、結論，一律使用繁體中文
+- 程式碼、檔名、API path、套件名稱可保留英文
