@@ -1,4 +1,5 @@
 .claude/skills/*
+.claude/settings.local.json
 .env
 .claude/hooks/hook.log
 *.pyc
