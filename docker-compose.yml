@@ -9,6 +9,8 @@ services:
       - ./frontend:/app
       - /app/node_modules
     working_dir: /app
+    environment:
+      - VITE_API_BASE_URL=${VITE_API_BASE_URL:-http://localhost:8000}
     command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
 
   backend:
@@ -21,4 +23,6 @@ services:
       - ./backend:/app
       - ./storage:/storage
     working_dir: /app
+    env_file:
+      - .env
     command: sh -c "pip install -r requirements.txt && uvicorn main:app --host 0.0.0.0 --port 8000"
